@@ -1,0 +1,130 @@
+:root {
+  --night: #0b1026;
+  --panel: rgba(16, 20, 42, 0.86);
+  --line: rgba(160, 170, 210, 0.18);
+  --text: #e8e6f2;
+  --muted: #9a9cb8;
+  --moon: #f4ecc8;
+  --moss: #6f8f5a;
+  --ember: #f6a85c;
+  color-scheme: dark;
+  font: 14px/1.5 Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--night); color: var(--text); overflow-x: hidden; }
+button { font: inherit; color: inherit; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { background: var(--moon); color: var(--night); border-color: transparent; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+/* ---- Sky ---- */
+.sky { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#070a1c 0%, #121a3d 45%, #2a2147 75%, #3a2742 100%); }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+.moon {
+  position: absolute; top: 90px; right: 12%; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffbe6, var(--moon) 45%, #d9cf9e 100%);
+  box-shadow: 0 0 60px 20px rgba(244, 236, 200, 0.25), 0 0 200px 80px rgba(244, 236, 200, 0.08);
+}
+.moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 64% 60%, rgba(160, 150, 110, 0.35) 0 9%, transparent 10%), radial-gradient(circle at 40% 68%, rgba(160, 150, 110, 0.25) 0 6%, transparent 7%), radial-gradient(circle at 58% 30%, rgba(160, 150, 110, 0.2) 0 5%, transparent 6%); }
+
+/* ---- Header ---- */
+.top { position: relative; z-index: 3; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px max(16px, env(safe-area-inset-left, 0px)); max-width: 1280px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 20px Georgia, 'Times New Roman', serif; letter-spacing: 0.01em; }
+.brand svg { width: 28px; height: 28px; }
+.brand path { fill: #9aa3b5; }
+.brand .cross { fill: none; stroke: var(--night); stroke-width: 2; }
+.summary { margin: 0; color: var(--muted); }
+.summary b { color: var(--text); }
+.buttons { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 4px; }
+
+/* ---- Scene ---- */
+main { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+/* The scene breaks out of the centered column so the hill spans the whole window. */
+.scene { position: relative; margin: 0 calc(50% - 50vw); min-height: calc(100vh - 70px); padding: max(170px, 31vh) 16px 90px; overflow: hidden; }
+.rows { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.row { display: flex; justify-content: center; gap: 2.6vw; margin-top: -14px; transform-origin: 50% 100%; }
+.ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: calc(100% - max(130px, 21vh)); z-index: 0; border-radius: 50% 50% 0 0 / 22% 22% 0 0; background: linear-gradient(#1c2a24, #0d1512 70%); box-shadow: 0 -30px 80px rgba(40, 70, 50, 0.25); }
+.fog { position: absolute; left: -40%; width: 180%; height: 160px; z-index: 1; pointer-events: none; filter: blur(30px); opacity: 0.45; background: radial-gradient(ellipse at 20% 50%, rgba(200, 210, 240, 0.35), transparent 60%), radial-gradient(ellipse at 70% 40%, rgba(200, 210, 240, 0.3), transparent 55%); animation: drift 38s linear infinite alternate; }
+.fog-back { bottom: 45%; }
+.fog-front { bottom: 0; z-index: 3; opacity: 0.35; animation-duration: 26s; }
+@keyframes drift { to { transform: translateX(18%); } }
+
+/* ---- Tombstones ---- */
+.grave {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px;
+  width: 150px; height: 172px; padding: 26px 12px 0; border: 0; border-radius: 75px 75px 8px 8px;
+  background: linear-gradient(160deg, #a7adbb, #6f7585 55%, #4b505d); color: #2b2f39; cursor: pointer;
+  box-shadow: inset -8px -6px 18px rgba(0, 0, 0, 0.35), inset 6px 6px 14px rgba(255, 255, 255, 0.15), 0 18px 24px -12px rgba(0, 0, 0, 0.8);
+  transition: transform 0.25s, filter 0.25s;
+}
+.grave::before { content: ''; position: absolute; left: -12px; right: -12px; bottom: -10px; height: 18px; border-radius: 50%; background: radial-gradient(#22322a, transparent 70%); z-index: -1; }
+.grave:hover, .grave:focus-visible { transform: translateY(-8px) rotate(0deg) !important; filter: brightness(1.15); }
+.grave .rip { font: 700 12px Georgia, serif; letter-spacing: 0.3em; opacity: 0.75; }
+.grave .name { font: 700 14px ui-monospace, Consolas, monospace; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3); }
+.grave .years { font: 12px Georgia, serif; opacity: 0.8; }
+.grave .kind { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.6; margin-top: 4px; }
+/* Moss grows on old stones. */
+.grave.mossy { background: linear-gradient(160deg, #a7adbb, #6f7585 50%, #4b505d), #6f7585; }
+.grave.mossy::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; border-radius: 0 0 8px 8px; background: radial-gradient(ellipse at 30% 100%, rgba(111, 143, 90, 0.75), transparent 60%), radial-gradient(ellipse at 85% 100%, rgba(111, 143, 90, 0.55), transparent 55%); pointer-events: none; }
+/* An export is a small cross, a dependency a tall narrow stone. */
+.grave.export { width: 108px; height: 150px; border-radius: 10px; padding-top: 34px; clip-path: polygon(36% 0, 64% 0, 64% 20%, 100% 20%, 100% 40%, 64% 40%, 64% 100%, 36% 100%, 36% 40%, 0 40%, 0 20%, 36% 20%); }
+.grave.export .rip, .grave.export .years, .grave.export .kind { display: none; }
+.grave.export .name { writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; top: 46%; font-size: 11px; max-height: 66px; }
+.grave.dependency { width: 96px; height: 186px; border-radius: 44px 44px 6px 6px / 20px 20px 6px 6px; padding-top: 26px; }
+.grave.dependency .name { font-size: 11px; }
+.grave .ghost { position: absolute; top: -48px; width: 34px; opacity: 0; transition: opacity 0.3s, transform 0.6s; pointer-events: none; }
+.grave:hover .ghost { opacity: 0.85; transform: translateY(-10px); animation: float 2s ease-in-out infinite alternate; }
+@keyframes float { to { translate: 0 -6px; } }
+
+/* ---- Epitaph panel ---- */
+.epitaph {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 24px; z-index: 10; width: min(400px, calc(100vw - 32px));
+  background: linear-gradient(#f3ead3, #e6d9b5); color: #2d2618; border-radius: 6px; padding: 22px 24px 18px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); font-family: Georgia, 'Times New Roman', serif;
+}
+.epitaph .close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; color: inherit; }
+.epitaph .kind { margin: 0; text-transform: uppercase; letter-spacing: 0.2em; font-size: 11px; color: #7a6a48; }
+.epitaph h2 { margin: 4px 0; font: 700 22px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.epitaph .dates { margin: 0 0 10px; font-style: italic; color: #6d5d3d; }
+.epitaph .text { margin: 0 0 12px; line-height: 1.55; }
+.epitaph .text code, .epitaph .command code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+.epitaph .how { margin: 0 0 4px; font-weight: 700; font-size: 13px; }
+.command { display: flex; gap: 8px; align-items: center; background: #2d2618; color: #f3ead3; border-radius: 6px; padding: 8px 8px 8px 12px; }
+.command code { flex: 1; overflow-x: auto; white-space: nowrap; }
+.command button { background: #f3ead3; color: #2d2618; border: 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+.epitaph .note { margin: 10px 0 0; font-size: 11.5px; color: #7a6a48; line-height: 1.45; }
+
+/* ---- List view, empty state, footer ---- */
+.list { position: relative; z-index: 2; margin: 24px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+td code { font-family: ui-monospace, Consolas, monospace; }
+/* With no graves, the message floats in the sky above an empty hill. */
+.empty { position: absolute; z-index: 4; top: 40px; left: 0; right: 0; text-align: center; padding: 0 16px; }
+.on-ground .foot { background: #0d1512; }
+.empty h1 { font: 700 40px Georgia, serif; margin: 24px 0 8px; }
+.empty p { color: var(--muted); font-size: 16px; }
+.sprout { position: relative; width: 90px; height: 110px; margin: 0 auto; }
+.sprout span { position: absolute; background: #7ec46a; }
+.sprout span:nth-child(1) { left: 43px; bottom: 0; width: 5px; height: 80px; border-radius: 3px; }
+.sprout span:nth-child(2) { left: 10px; top: 20px; width: 36px; height: 20px; border-radius: 30px 0; transform: rotate(18deg); }
+.sprout span:nth-child(3) { left: 46px; top: 4px; width: 38px; height: 22px; border-radius: 0 30px; transform: rotate(-24deg); }
+.message { text-align: center; color: var(--muted); padding: 60px 16px; position: relative; z-index: 2; }
+.foot { position: relative; z-index: 4; text-align: center; color: var(--muted); font-size: 12px; padding: 16px 16px 28px; }
+
+@media (max-width: 700px) {
+  .grave { width: 96px; height: 120px; padding-top: 16px; }
+  .grave.export { width: 76px; height: 108px; }
+  .grave.dependency { width: 70px; height: 132px; }
+  .moon { width: 70px; height: 70px; top: 120px; }
+  .buttons { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
