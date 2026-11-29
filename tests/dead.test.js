@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findDead, parseModule, blankComments, entryPoints, isConventional, packageOf } from '../src/dead.js';
+import { findDead, parseModule, blankComments, entryPoints, isConventional, packageOf, countLines } from '../src/dead.js';
 
 /** A small project full of traps: only the truly dead code may be reported. */
 const project = () => ({
@@ -92,4 +92,10 @@ test('entry points, conventions and package names', () => {
   assert.ok(!isConventional('src/lib/helpers.ts'));
   assert.equal(packageOf('@scope/pkg/sub'), '@scope/pkg');
   assert.equal(packageOf('lodash/merge'), 'lodash');
+});
+
+test('line counts ignore the newline at the end of the file', () => {
+  assert.equal(countLines('a\nb\n'), 2);
+  assert.equal(countLines('a\nb'), 2);
+  assert.equal(countLines(''), 0);
 });

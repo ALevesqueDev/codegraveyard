@@ -57,7 +57,7 @@ Expected output (the report also prints in the terminal):
 ```
   codegraveyard 1.0.0
 
-  ⚰  10 graves in demo-shop: 4 files (32 lines), 4 exports, 2 dependencies
+  ⚰  10 graves in demo-shop: 4 files (28 lines), 4 exports, 2 dependencies
 
   EXPORT     findProduct  src/products.js:5                   born 2024-02-12 · Ada Lovelace
   DEPENDENCY moment  (only used by src/utils/dates.js)        born 2024-02-12 · Ada Lovelace
@@ -139,9 +139,9 @@ npm test
 Expected `npm test` output (end of the report):
 
 ```
-ℹ tests 11
+ℹ tests 12
 ℹ suites 0
-ℹ pass 11
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
