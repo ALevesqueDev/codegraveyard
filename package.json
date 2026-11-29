@@ -1,0 +1,17 @@
+{
+  "name": "codegraveyard",
+  "version": "1.0.0",
+  "description": "Find the dead code in your JavaScript or TypeScript project, and visit it in a graveyard: every unused file, export and dependency gets a tombstone with its birth date and author.",
+  "type": "module",
+  "bin": { "codegraveyard": "bin/codegraveyard.js" },
+  "files": ["bin", "src", "public"],
+  "scripts": {
+    "start": "node bin/codegraveyard.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20.12" },
+  "repository": { "type": "git", "url": "https://github.com/ALevesqueDev/codegraveyard.git" },
+  "keywords": ["dead-code", "unused-exports", "unused-dependencies", "cleanup", "refactoring", "javascript", "typescript", "developer-tools"],
+  "author": "André Levesque",
+  "license": "MIT"
+}

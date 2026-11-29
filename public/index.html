@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>codegraveyard</title>
+  <meta name="description" content="The dead code of your project, laid to rest.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1026'/%3E%3Cpath d='M9 28V14a7 7 0 0 1 14 0v14z' fill='%239aa3b5'/%3E%3Cpath d='M16 15v8M13 18h6' stroke='%230b1026' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div id="stars" class="stars"></div><div class="moon"></div></div>
+
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V14a7 7 0 0 1 14 0v14z"/><path class="cross" d="M16 15v8M13 18h6"/></svg><span>codegraveyard</span></div>
+    <p id="summary" class="summary"></p>
+    <div class="buttons">
+      <div class="chips" role="group" aria-label="Show">
+        <button type="button" data-kind="" aria-pressed="true">All</button>
+        <button type="button" data-kind="file" aria-pressed="false">Files</button>
+        <button type="button" data-kind="export" aria-pressed="false">Exports</button>
+        <button type="button" data-kind="dependency" aria-pressed="false">Dependencies</button>
+      </div>
+      <button id="view" type="button" aria-pressed="false">List view</button>
+      <button id="dig" type="button" title="Look for dead code again">Dig again</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="scene" class="scene" aria-label="Graveyard: one tombstone per piece of dead code, the oldest at the back">
+      <div class="fog fog-back" aria-hidden="true"></div>
+      <div id="rows" class="rows"></div>
+      <div class="fog fog-front" aria-hidden="true"></div>
+      <div class="ground" aria-hidden="true"></div>
+    </section>
+
+    <section id="list" class="list" hidden aria-label="Dead code, as a table">
+      <table>
+        <thead><tr><th>Kind</th><th>Name</th><th>Where</th><th>Born</th><th>By</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <div id="empty" class="empty" hidden>
+      <div class="sprout" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>No graves here.</h1>
+      <p>Every file, export and dependency of <b id="emptyName"></b> is in use. Your code is alive.</p>
+    </div>
+    <p id="message" class="message">Digging…</p>
+  </main>
+
+  <aside id="epitaph" class="epitaph" hidden aria-live="polite">
+    <button id="closeEpitaph" type="button" class="close" aria-label="Close">×</button>
+    <p id="epitaphKind" class="kind"></p>
+    <h2 id="epitaphName"></h2>
+    <p id="epitaphDates" class="dates"></p>
+    <p id="epitaphText" class="text"></p>
+    <p class="how">To bury it:</p>
+    <div class="command"><code id="epitaphCommand"></code><button id="copy" type="button">Copy</button></div>
+    <p class="note">codegraveyard never deletes anything itself. Check before you bury: code loaded in ways it cannot see (a dynamic path, a framework convention) may still be alive.</p>
+  </aside>
+
+  <footer class="foot">Everything is read on your computer. Nothing is uploaded, and nothing is deleted.</footer>
+</body>
+</html>
