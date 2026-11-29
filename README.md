@@ -92,6 +92,8 @@ jobs:
       - run: npx github:ALevesqueDev/codegraveyard --ci
 ```
 
+codegraveyard digs itself: [its own CI](.github/workflows/ci.yml) runs `--ci` on this repository at every push.
+
 ### Options
 
 | Option | What it does |
@@ -115,6 +117,7 @@ The rule is: **better to miss a dead file than to bury a living one.** So these 
 - **Exports of entry points**, which are a public API, and exports of modules imported with `import * as` or `require()`, where the used names cannot be known.
 - **An export its own file still uses.** The `export` keyword is unneeded, but the code is alive.
 - **A dependency mentioned by a script or a config file** (a Babel plugin, an ESLint preset, a CLI run by `npm run`).
+- **A dependency another living package needs as a peer.** Next.js renders with `react-dom` although no file of yours imports it. The peers are read from `package-lock.json`, with a built-in list for Next.js, Gatsby, Remix and React Native when there is no lockfile.
 
 Imports are resolved like bundlers do: extensions, `index` files, TypeScript's `.js` imports of `.ts` files, and the `@/` and `~/` aliases.
 
@@ -139,9 +142,9 @@ npm test
 Expected `npm test` output (end of the report):
 
 ```
-ℹ tests 12
+ℹ tests 13
 ℹ suites 0
-ℹ pass 12
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -183,6 +186,19 @@ codegraveyard/
 - An export used only by dead files is not reported until those files are buried (run it again after).
 - Monorepos are dug as one project; aliases other than `@/` and `~/` are not resolved.
 
+## More tools
+
+Free and open source, like this one.
+
+| Tool | What it does |
+| --- | --- |
+| [**rewind**](https://github.com/ALevesqueDev/rewind) | Watch any file in your git history write itself, then export it as a GIF |
+| [**codemetro**](https://github.com/ALevesqueDev/codemetro) | Your codebase as a metro map, interactive or as an SVG poster |
+| [**Repopolis**](https://github.com/ALevesqueDev/repopolis) | Fly through any GitHub repository as a 3D city at night |
+| [**Unlocate**](https://github.com/ALevesqueDev/unlocate) | See what your photos reveal (GPS location, date, device), then remove it |
+
 ## License
 
 [MIT](LICENSE) © André Levesque
+
+If codegraveyard buried some dead code for you, a ⭐ helps other people find it.

@@ -48,10 +48,13 @@ if (args.version) {
 
 const day = (time) => new Date(time).toISOString().slice(0, 10);
 
+/** "1 file", "2 files": the count with its word in the right number. */
+const count = (n, word, plural = `${word}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? word : plural}`;
+
 /** A plain-text report, one line per grave. */
 function report({ name, graves, stats }) {
   if (!graves.length) return `\n  No dead code found in ${name}. Everything is alive. 🌱\n`;
-  const lines = [`\n  ⚰  ${stats.graves} grave${stats.graves === 1 ? '' : 's'} in ${name}: ${stats.files} files (${stats.deadLines} lines), ${stats.exports} exports, ${stats.dependencies} dependencies\n`];
+  const lines = [`\n  ⚰  ${count(stats.graves, 'grave')} in ${name}: ${count(stats.files, 'file')} (${count(stats.deadLines, 'line')}), ${count(stats.exports, 'export')}, ${count(stats.dependencies, 'dependency', 'dependencies')}\n`];
   for (const g of graves) {
     const what = g.kind === 'file' ? g.path : g.kind === 'export' ? `${g.name}  ${g.path}:${g.line}` : `${g.name}${g.buriedWith ? `  (only used by ${g.buriedWith.join(', ')})` : ''}`;
     lines.push(`  ${g.kind.toUpperCase().padEnd(11)}${what.padEnd(48)} born ${day(g.born)} · ${g.author}`);
