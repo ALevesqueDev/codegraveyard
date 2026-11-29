@@ -21,6 +21,9 @@ export function blankComments(code) {
 
 const lineAt = (code, index) => code.slice(0, index).split('\n').length;
 
+/** Lines of a file; the newline that ends the last line does not start another one. */
+export const countLines = (text) => (text ? text.split('\n').length - (text.endsWith('\n') ? 1 : 0) : 0);
+
 /** "a, b as c, type D" → the names before "as": the names taken from the other module. */
 const sourceNames = (list) => list.split(',').map((part) => part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean);
 /** "a, b as c" → the names after "as": the names this module exposes. */
@@ -164,7 +167,7 @@ export function findDead({ files, pkg = null }) {
     const use = usage.get(path);
     const protectedFile = entries.has(path) || isConventional(path);
     if (!use.used && !protectedFile && !referencedByName(path)) {
-      findings.push({ kind: 'file', path, name: posix.basename(path), line: 1, size: files.get(path).split('\n').length });
+      findings.push({ kind: 'file', path, name: posix.basename(path), line: 1, size: countLines(files.get(path)) });
       continue;
     }
     // Exports of an entry point are its public API; CommonJS and "import *" users hide which names are used.
