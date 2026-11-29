@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findDead, parseModule, blankComments, entryPoints, isConventional, packageOf, countLines } from '../src/dead.js';
+import { findDead, parseModule, blankComments, entryPoints, isConventional, packageOf, countLines, peersOf } from '../src/dead.js';
 
 /** A small project full of traps: only the truly dead code may be reported. */
 const project = () => ({
@@ -92,6 +92,25 @@ test('entry points, conventions and package names', () => {
   assert.ok(!isConventional('src/lib/helpers.ts'));
   assert.equal(packageOf('@scope/pkg/sub'), '@scope/pkg');
   assert.equal(packageOf('lodash/merge'), 'lodash');
+});
+
+test('a dependency a living package needs as a peer is alive (react-dom in a Next.js app)', () => {
+  const nextApp = (lock) => ({
+    pkg: { scripts: { dev: 'next dev' }, dependencies: { next: '15', react: '19', 'react-dom': '19', 'chart.js': '4' }, devDependencies: { '@testing-library/react': '16' } },
+    files: new Map([
+      ['package.json', '{}'],
+      ['app/page.tsx', "import { useState } from 'react';\nexport default function Page() {}"],
+      ...(lock ? [['package-lock.json', JSON.stringify(lock)]] : []),
+    ]),
+  });
+  const deadDeps = (project) => findDead(project).filter((f) => f.kind === 'dependency').map((f) => f.name);
+
+  // Without a lockfile, the built-in table knows Next.js renders with react-dom.
+  assert.deepEqual(deadDeps(nextApp(null)), ['chart.js']);
+  // With one, the real peer dependencies are read: here a dev tool needs chart.js too.
+  const lock = { lockfileVersion: 3, packages: { 'node_modules/@testing-library/react': { peerDependencies: { 'chart.js': '*' } } } };
+  assert.deepEqual(deadDeps(nextApp(lock)), []);
+  assert.deepEqual(peersOf('not json').get('next'), ['react', 'react-dom']);
 });
 
 test('line counts ignore the newline at the end of the file', () => {
