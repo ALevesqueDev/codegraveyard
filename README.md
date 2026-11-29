@@ -186,6 +186,19 @@ codegraveyard/
 - An export used only by dead files is not reported until those files are buried (run it again after).
 - Monorepos are dug as one project; aliases other than `@/` and `~/` are not resolved.
 
+## More tools
+
+Free and open source, like this one.
+
+| Tool | What it does |
+| --- | --- |
+| [**rewind**](https://github.com/ALevesqueDev/rewind) | Watch any file in your git history write itself, then export it as a GIF |
+| [**codemetro**](https://github.com/ALevesqueDev/codemetro) | Your codebase as a metro map, interactive or as an SVG poster |
+| [**Repopolis**](https://github.com/ALevesqueDev/repopolis) | Fly through any GitHub repository as a 3D city at night |
+| [**Unlocate**](https://github.com/ALevesqueDev/unlocate) | See what your photos reveal (GPS location, date, device), then remove it |
+
 ## License
 
 [MIT](LICENSE) © André Levesque
+
+If codegraveyard buried some dead code for you, a ⭐ helps other people find it.
