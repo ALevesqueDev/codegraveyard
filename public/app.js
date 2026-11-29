@@ -126,7 +126,7 @@ function render() {
   const summary = $('summary');
   summary.replaceChildren();
   if (!empty) {
-    summary.append(el('b', '', `${stats.graves} grave${stats.graves === 1 ? '' : 's'}`), ` in ${data.name} · ${stats.deadLines.toLocaleString('en-US')} dead lines · the oldest is ${age(stats.oldest)} old`);
+    summary.append(el('b', '', `${stats.graves} grave${stats.graves === 1 ? '' : 's'}`), ` in ${data.name} · ${stats.deadLines.toLocaleString('en-US')} dead line${stats.deadLines === 1 ? '' : 's'} · the oldest is ${age(stats.oldest)} old`);
   }
   if (state.list) renderList();
   else renderScene();

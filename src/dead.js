@@ -128,6 +128,39 @@ export function entryPoints(pkg) {
 }
 
 /**
+ * Packages a framework needs without any file importing them (Next.js renders with react-dom itself).
+ * Used when there is no package-lock.json to read the real peer dependencies from.
+ */
+const FRAMEWORK_PEERS = {
+  next: ['react', 'react-dom'],
+  gatsby: ['react', 'react-dom'],
+  '@remix-run/react': ['react', 'react-dom'],
+  'react-native': ['react'],
+  expo: ['react', 'react-native'],
+};
+
+/**
+ * The peer dependencies of each installed package: the packages it expects the project to provide.
+ * Read from package-lock.json (v2 and v3 list every package with its peerDependencies).
+ * @returns {Map<string, string[]>} package name → names of its peers
+ */
+export function peersOf(lockText) {
+  const peers = new Map(Object.entries(FRAMEWORK_PEERS));
+  let lock;
+  try {
+    lock = JSON.parse(lockText ?? '');
+  } catch {
+    return peers; // no lockfile, or a broken one: the built-in table only
+  }
+  for (const [path, info] of Object.entries(lock.packages ?? {})) {
+    if (!path.startsWith('node_modules/') || !info.peerDependencies) continue;
+    const name = path.slice(path.lastIndexOf('node_modules/') + 'node_modules/'.length);
+    peers.set(name, [...new Set([...(peers.get(name) ?? []), ...Object.keys(info.peerDependencies)])]);
+  }
+  return peers;
+}
+
+/**
  * @param {{ files: Map<string, string>, pkg?: object }} project - every text file read (path → content)
  * @returns {{ kind: 'file'|'export'|'dependency', path: string, name: string, line: number, size: number }[]}
  */
@@ -191,10 +224,19 @@ export function findDead({ files, pkg = null }) {
   const packages = new Set(code.filter((p) => !deadFiles.has(p)).flatMap((p) => [...packagesOf.get(p)]));
   const scripts = Object.values(pkg?.scripts ?? {}).join('\n');
   const otherText = allText.filter((f) => !f.path.endsWith('package.json') && !f.path.endsWith('-lock.json') && !CODE.test(f.path)).map((f) => f.content).join('\n');
-  for (const name of Object.keys(pkg?.dependencies ?? {})) {
-    if (name.startsWith('@types/') || packages.has(name)) continue;
+  const mentioned = (name) => {
     const quoted = new RegExp(`(^|[\\s'"\`(])${name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}([\\s'"\`/)@]|$)`, 'm');
-    if (quoted.test(scripts) || quoted.test(otherText)) continue;
+    return quoted.test(scripts) || quoted.test(otherText);
+  };
+  // A dependency another living package needs as a peer is alive, even if no file imports it.
+  // devDependencies are never reported, so they always count as living.
+  const peers = peersOf(files.get('package-lock.json'));
+  const dependencies = Object.keys(pkg?.dependencies ?? {});
+  const living = [...Object.keys(pkg?.devDependencies ?? {}), ...dependencies.filter((name) => packages.has(name) || mentioned(name))];
+  const neededAsPeer = new Set(living.flatMap((name) => peers.get(name) ?? []));
+  for (const name of dependencies) {
+    if (name.startsWith('@types/') || packages.has(name) || neededAsPeer.has(name)) continue;
+    if (mentioned(name)) continue;
     const buriedWith = code.filter((p) => deadFiles.has(p) && packagesOf.get(p).has(name));
     findings.push({ kind: 'dependency', path: 'package.json', name, line: 0, size: 0, ...(buriedWith.length && { buriedWith }) });
   }

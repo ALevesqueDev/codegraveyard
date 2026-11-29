@@ -20,3 +20,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - name: No dead code in codegraveyard itself
+        run: node bin/codegraveyard.js --ci
